@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CateringHub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+    <header class="navbar auth-navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Catering<span>Hub</span></a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="register.html" class="nav-link-btn primary active">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-wrapper register-wrapper">
+        <div class="auth-bg-overlay"></div>
+        
+        <div class="auth-container register-container">
+            <div class="auth-card">
+                <div class="auth-header text-center">
+                    <h2>Create Your Account</h2>
+                    <p>Join us to book the best catering services in India</p>
+                </div>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="fullname">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+                            </div>
+                            <span class="error-text" id="fullname-error"></span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="phone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                            </div>
+                            <span class="error-text" id="phone-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <span class="error-text" id="email-error"></span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="password" name="password" placeholder="Min. 6 characters" required>
+                            </div>
+                            <span class="error-text" id="password-error"></span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="confirm-password">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-check-circle input-icon"></i>
+                                <input type="password" id="confirm-password" name="confirm-password" placeholder="Repeat password" required>
+                            </div>
+                            <span class="error-text" id="confirm-password-error"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient btn-full">Register</button>
+
+                    <div class="auth-footer text-center">
+                        <p>Already have an account? <a href="login.html" class="register-link">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

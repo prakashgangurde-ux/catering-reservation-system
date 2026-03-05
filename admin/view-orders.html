@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Orders | Admin Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="logo">Catering<span>Hub</span></a>
+            <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-title">Main Menu</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="add-product.html"><i class="fas fa-plus-square"></i> Add Product</a></li>
+            <li><a href="manage-products.html"><i class="fas fa-box-open"></i> Manage Products</a></li>
+            <li><a href="view-orders.html" class="active"><i class="fas fa-clipboard-list"></i> View Orders</a></li>
+            <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+            
+            <li class="menu-title">Settings</li>
+            <li><a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content" id="main-content">
+        
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">Customer Orders</h2>
+            </div>
+            
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-info">
+                        <span class="admin-name">Admin User</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Admin Profile" class="profile-img">
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-inner">
+            
+            <div class="page-header-flex">
+                <div>
+                    <h3 class="text-dark">Manage Reservations</h3>
+                    <p class="text-muted">Track, update, and manage incoming catering reservations.</p>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-order" placeholder="Search Order ID or Name...">
+                </div>
+            </div>
+
+            <div class="card table-card mt-20">
+                <table class="admin-table responsive-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Package Name</th>
+                            <th>Total Price</th>
+                            <th>Order Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        </tbody>
+                </table>
+                
+                <div id="no-orders-msg" class="empty-state hidden text-center" style="padding: 40px;">
+                    <i class="fas fa-receipt empty-icon" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 10px;"></i>
+                    <p>No orders found matching your search.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="order-details-modal" class="modal">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h2>Order Details: <span id="modal-order-id" class="text-orange"></span></h2>
+                <button class="close-modal" id="close-order-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-details-grid">
+                    <div class="detail-group">
+                        <p class="detail-label">Customer Name</p>
+                        <p class="detail-value" id="modal-customer-name"></p>
+                    </div>
+                    <div class="detail-group">
+                        <p class="detail-label">Customer Email</p>
+                        <p class="detail-value" id="modal-customer-email"></p>
+                    </div>
+                    <div class="detail-group">
+                        <p class="detail-label">Customer Phone</p>
+                        <p class="detail-value" id="modal-customer-phone"></p>
+                    </div>
+                    <div class="detail-group">
+                        <p class="detail-label">Event Date</p>
+                        <p class="detail-value" id="modal-event-date"></p>
+                    </div>
+                    <div class="detail-group full-width">
+                        <p class="detail-label">Delivery Address</p>
+                        <p class="detail-value" id="modal-delivery-address"></p>
+                    </div>
+                    <div class="detail-group full-width" style="border-top: 1px solid #eee; padding-top: 15px; margin-top: 5px;">
+                        <p class="detail-label">Package Ordered</p>
+                        <p class="detail-value"><strong id="modal-package-name"></strong> (Qty: <span id="modal-qty"></span>)</p>
+                    </div>
+                    <div class="detail-group">
+                        <p class="detail-label">Total Price</p>
+                        <p class="detail-value text-red" style="font-weight: 700; font-size: 1.2rem;" id="modal-total-price"></p>
+                    </div>
+                    <div class="detail-group">
+                        <p class="detail-label">Current Status</p>
+                        <select id="modal-status-select" class="form-control" style="font-weight: 600;">
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Preparing">Preparing</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="padding: 20px 25px; border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; gap: 15px;">
+                <button class="btn btn-outline-dark" id="cancel-order-modal">Close</button>
+                <button class="btn btn-primary" id="update-status-btn">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="../js/firebase.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

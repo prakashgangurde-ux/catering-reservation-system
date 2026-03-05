@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CateringHub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Catering<span>Hub</span></a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Packages</a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> My Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="profile.html" class="active">Profile</a>
+                <a href="#" onclick="logout()" class="nav-link-btn outline">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content container">
+        <section class="page-header text-center">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account security.</p>
+            <div class="underline center"></div>
+        </section>
+
+        <div class="profile-layout">
+            
+            <div class="profile-sidebar">
+                <div class="dashboard-card profile-snapshot text-center">
+                    <div class="avatar-container">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="profile-avatar" id="display-avatar">
+                        <button class="edit-avatar-btn" title="Change Photo"><i class="fas fa-camera"></i></button>
+                    </div>
+                    <h3 id="display-name">Rahul Sharma</h3>
+                    <p id="display-email" class="text-muted">rahul@email.com</p>
+                </div>
+
+                <div class="dashboard-card account-stats">
+                    <h3>Account Info</h3>
+                    <ul class="stats-list">
+                        <li>
+                            <i class="fas fa-calendar-alt text-orange"></i>
+                            <div>
+                                <span>Member Since</span>
+                                <strong>15 Jan 2025</strong>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-shopping-bag text-red"></i>
+                            <div>
+                                <span>Total Orders</span>
+                                <strong>12</strong>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-crown text-gold"></i>
+                            <div>
+                                <span>Membership</span>
+                                <strong>Premium</strong>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="profile-main">
+                
+                <div class="dashboard-card">
+                    <div class="card-header-flex">
+                        <h3>Personal Information</h3>
+                        <button id="edit-profile-btn" class="btn btn-outline-dark btn-sm"><i class="fas fa-edit"></i> Edit Profile</button>
+                    </div>
+                    
+                    <form id="profile-form" class="dashboard-form">
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" class="form-control" readonly>
+                                <span class="error-text" id="name-error"></span>
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" readonly>
+                                <span class="error-text" id="phone-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" readonly>
+                            <span class="error-text" id="email-error"></span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="address">Delivery Address</label>
+                            <textarea id="address" name="address" class="form-control" rows="3" readonly></textarea>
+                            <span class="error-text" id="address-error"></span>
+                        </div>
+
+                        <div class="form-actions hidden" id="save-actions">
+                            <button type="button" id="cancel-edit-btn" class="btn btn-outline">Cancel</button>
+                            <button type="submit" class="btn btn-gradient">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="dashboard-card mt-20">
+                    <h3>Change Password</h3>
+                    <form id="password-form" class="dashboard-form">
+                        <div class="input-group">
+                            <label for="current-password">Current Password</label>
+                            <input type="password" id="current-password" name="current-password" class="form-control" placeholder="Enter current password">
+                            <span class="error-text" id="current-pwd-error"></span>
+                        </div>
+                        
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" name="new-password" class="form-control" placeholder="Enter new password">
+                                <span class="error-text" id="new-pwd-error"></span>
+                            </div>
+                            <div class="input-group">
+                                <label for="confirm-password">Confirm Password</label>
+                                <input type="password" id="confirm-password" name="confirm-password" class="form-control" placeholder="Confirm new password">
+                                <span class="error-text" id="confirm-pwd-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <script src="js/firebase.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | CateringHub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Catering<span>Hub</span></a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Packages</a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> My Cart</a>
+                <a href="orders.html" class="active">My Orders</a>
+                <a href="profile.html">Profile</a>
+                <a href="#" onclick="logout()" class="nav-link-btn outline">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content container">
+        <section class="page-header text-center">
+            <h1>My Orders</h1>
+            <p>Track your catering reservations and orders.</p>
+            <div class="underline center"></div>
+        </section>
+
+        <div class="orders-container" id="orders-list">
+            </div>
+
+        <div id="empty-orders-state" class="empty-state hidden">
+            <i class="fas fa-receipt empty-icon"></i>
+            <h3>You have not placed any orders yet.</h3>
+            <p>Discover our delicious catering packages for your next event.</p>
+            <a href="products.html" class="btn btn-primary mt-20">Browse Catering Packages</a>
+        </div>
+    </main>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-dark" id="close-modal-btn">Close</button>
+                <button class="btn btn-gradient" id="download-invoice-btn">Download Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <div id="edit-order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Order</h2>
+                <button class="close-modal" id="close-edit-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="edit-modal-content">
+                </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-dark" id="close-edit-modal-btn">Cancel</button>
+                <button class="btn btn-gradient" id="save-edit-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <script src="js/firebase.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

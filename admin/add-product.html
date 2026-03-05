@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | Admin Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="logo">Catering<span>Hub</span></a>
+            <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-title">Main Menu</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="add-product.html" class="active"><i class="fas fa-plus-square"></i> Add Product</a></li>
+            <li><a href="manage-products.html"><i class="fas fa-box-open"></i> Manage Products</a></li>
+            <li><a href="view-orders.html"><i class="fas fa-clipboard-list"></i> View Orders</a></li>
+            <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+            
+            <li class="menu-title">Settings</li>
+            <li><a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content" id="main-content">
+        
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">Add New Catering Package</h2>
+            </div>
+            
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-info">
+                        <span class="admin-name">Admin User</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Admin Profile" class="profile-img">
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-inner">
+            
+            <div class="page-header-simple">
+                <p class="text-muted">Upload a new catering service for customers.</p>
+            </div>
+
+            <section class="form-section">
+                <div class="card form-card">
+                    <form id="add-product-form" class="admin-form">
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="packageName">Package Name <span class="required">*</span></label>
+                                <input type="text" id="packageName" name="packageName" class="form-control" placeholder="e.g., Grand Wedding Buffet" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="category">Category <span class="required">*</span></label>
+                                <select id="category" name="category" class="form-control" required>
+                                    <option value="" disabled selected>Select a category...</option>
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Birthday">Birthday</option>
+                                    <option value="Corporate">Corporate</option>
+                                    <option value="Traditional">Traditional</option>
+                                    <option value="Festival">Festival</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="price">Price (₹) <span class="required">*</span></label>
+                                <input type="number" id="price" name="price" class="form-control" placeholder="e.g., 25000" min="0" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="maxGuests">Maximum Guests <span class="required">*</span></label>
+                                <input type="number" id="maxGuests" name="maxGuests" class="form-control" placeholder="e.g., 200" min="1" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="availableDate">Available From <span class="required">*</span></label>
+                                <input type="date" id="availableDate" name="availableDate" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group mt-20">
+                            <label for="description">Package Description <span class="required">*</span></label>
+                            <textarea id="description" name="description" class="form-control" rows="4" placeholder="Describe the dishes, services, and features included..." required></textarea>
+                        </div>
+
+                        <div class="input-group mt-20">
+                            <label>Upload Package Image <span class="required">*</span></label>
+                            <div class="image-upload-wrapper">
+                                <div class="upload-area" id="upload-area">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <p>Click to upload or drag and drop</p>
+                                    <span class="upload-hint">SVG, PNG, JPG or GIF (max. 800x400px)</span>
+                                    <input type="file" id="packageImage" name="packageImage" accept="image/*" class="file-input" required>
+                                </div>
+                                <div class="image-preview-container hidden" id="image-preview-container">
+                                    <img src="" alt="Preview" id="image-preview">
+                                    <button type="button" class="remove-image-btn" id="remove-image" title="Remove image">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-30">
+                            <button type="reset" class="btn btn-outline-dark" id="reset-btn"><i class="fas fa-undo"></i> Reset Form</button>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Add Package</button>
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="../js/firebase.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+
+/* =========================================
+   ADMIN DASHBOARD STYLES
+========================================= */
+
+:root {
+    /* Brand Colors */
+    --color-primary: #F57C00;   /* Orange */
+    --color-secondary: #D32F2F; /* Red */
+    --color-accent: #FFB300;    /* Gold */
+    
+    /* UI Colors */
+    --color-bg: #F4F7F6;
+    --color-white: #FFFFFF;
+    --color-dark: #2C3E50;
+    --color-text: #5A6A85;
+    --color-border: #E2E8F0;
+    
+    /* Utility Colors for Badges/Icons */
+    --color-success: #10B981;
+    --color-info: #3B82F6;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    
+    /* Layout */
+    --sidebar-width: 260px;
+    --topbar-height: 70px;
+    
+    /* Typography */
+    --font-main: 'Poppins', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.admin-body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-main);
+    color: var(--color-dark);
+}
+
+/* --- Typography & Utilities --- */
+.text-orange { color: var(--color-primary); }
+.text-blue { color: var(--color-info); }
+.text-gold { color: var(--color-warning); }
+.text-green { color: var(--color-success); }
+
+.bg-orange-light { background-color: rgba(245, 124, 0, 0.1); }
+.bg-blue-light { background-color: rgba(59, 130, 246, 0.1); }
+.bg-gold-light { background-color: rgba(245, 158, 11, 0.1); }
+.bg-green-light { background-color: rgba(16, 185, 129, 0.1); }
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: #E65100;
+    box-shadow: 0 4px 10px rgba(245, 124, 0, 0.2);
+}
+
+.btn-outline-dark {
+    background-color: transparent;
+    border: 1px solid #CBD5E1;
+    color: var(--color-dark);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--color-white);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* --- 2. Sidebar Navigation --- */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--color-white);
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.03);
+    z-index: 1000;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+.logo span { color: var(--color-primary); }
+
+.close-sidebar {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 20px 0;
+    overflow-y: auto;
+}
+
+.menu-title {
+    padding: 15px 25px 5px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #94A3B8;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.sidebar-menu li a i {
+    width: 25px;
+    font-size: 1.1rem;
+    margin-right: 10px;
+    color: #94A3B8;
+    transition: var(--transition);
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+}
+
+.sidebar-menu li a:hover i,
+.sidebar-menu li a.active i {
+    color: var(--color-primary);
+}
+
+.logout-link { color: var(--color-danger) !important; }
+.logout-link i { color: var(--color-danger) !important; }
+
+/* --- Main Content Layout --- */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 1. Top Navbar --- */
+.topbar {
+    height: var(--topbar-height);
+    background-color: var(--color-white);
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.hamburger {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--color-dark);
+    cursor: pointer;
+    display: none; /* Hidden on desktop */
+}
+
+.page-title {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.admin-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.admin-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.admin-role {
+    font-size: 0.8rem;
+    color: var(--color-text);
+}
+
+.profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-border);
+}
+
+/* --- Dashboard Inner --- */
+.dashboard-inner {
+    padding: 30px;
+    flex: 1;
+}
+
+/* --- 5. Quick Actions --- */
+.quick-actions-section {
+    margin-bottom: 30px;
+}
+
+.quick-actions-flex {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* --- 3. Stats Grid --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: var(--color-white);
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--color-text);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.stat-number {
+    font-size: 1.6rem;
+    color: var(--color-dark);
+}
+
+/* --- 4. Recent Orders Table --- */
+.card {
+    background: var(--color-white);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 { font-size: 1.1rem; margin: 0; }
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.admin-table th, 
+.admin-table td {
+    padding: 15px 25px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table th {
+    background-color: #F8FAFC;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-table td {
+    font-size: 0.95rem;
+    color: var(--color-dark);
+}
+
+.admin-table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-pending { background-color: #FFF3CD; color: #856404; }
+.badge-confirmed { background-color: #D1ECF1; color: #0C5460; }
+.badge-delivered { background-color: #D4EDDA; color: #155724; }
+.badge-cancelled { background-color: #F8D7DA; color: #721C24; }
+
+/* --- 7. Responsive Design --- */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%); /* Hide sidebar off-screen */
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .close-sidebar {
+        display: block;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .hamburger {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .topbar {
+        padding: 0 20px;
+    }
+    
+    .dashboard-inner {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-info {
+        display: none; /* Hide name/role on mobile, keep avatar */
+    }
+    
+    .quick-actions-flex {
+        flex-direction: column;
+    }
+    
+    .quick-actions-flex .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* -------------------------------------------------- */
+
+/* =========================================
+   ADD PRODUCT FORM STYLES
+   (Append to existing admin.css)
+========================================= */
+
+/* Utilities */
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.text-muted { color: #64748B; margin-bottom: 20px; font-size: 0.95rem; }
+.required { color: var(--color-danger); }
+
+/* Form Card Container */
+.form-card {
+    padding: 30px;
+    max-width: 900px;
+}
+
+/* Grid Layout for Form Fields */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Input Controls */
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--color-dark);
+    background-color: #FAFAFA;
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-control:focus {
+    background-color: var(--color-white);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* 5. Image Upload & Preview Area */
+.image-upload-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.upload-area {
+    flex: 1;
+    position: relative;
+    border: 2px dashed #CBD5E1;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #F8FAFC;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.upload-area:hover, .upload-area.dragover {
+    border-color: var(--color-primary);
+    background-color: rgba(245, 124, 0, 0.05);
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    color: #94A3B8;
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.upload-area:hover .upload-icon {
+    color: var(--color-primary);
+}
+
+.upload-area p {
+    font-weight: 500;
+    color: var(--color-dark);
+    margin-bottom: 5px;
+}
+
+.upload-hint {
+    font-size: 0.8rem;
+    color: #94A3B8;
+}
+
+/* Hide actual file input, stretch it over the div to make it clickable */
+.file-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Preview Image styling */
+.image-preview-container {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+}
+
+.image-preview-container.hidden {
+    display: none;
+}
+
+#image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(239, 68, 68, 0.9); /* Red */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.remove-image-btn:hover {
+    background: #DC2626;
+    transform: scale(1.1);
+}
+
+/* Form Buttons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr; /* Stack vertically on mobile */
+        gap: 15px;
+    }
+    
+    .image-upload-wrapper {
+        flex-direction: column;
+    }
+    
+    .image-preview-container {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+/* ---------------------------------------------------------------------------- */
+
+/* =========================================
+   MANAGE PRODUCTS PAGE STYLES
+   (Append to admin.css)
+========================================= */
+
+.page-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.page-header-flex h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+/* Filter Controls */
+.filter-card {
+    padding: 20px;
+    background: var(--color-white);
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.filter-controls .search-box {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.filter-controls .search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+}
+
+.filter-controls .search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    outline: none;
+    font-family: var(--font-body);
+}
+
+.filter-controls .search-box input:focus {
+    border-color: var(--color-primary);
+}
+
+.filter-select {
+    width: auto;
+    min-width: 200px;
+    padding: 10px 15px;
+}
+
+/* Table Specifics */
+.product-thumbnail {
+    width: 60px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+}
+
+.product-name-cell {
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.badge-active { background-color: #D1FAE5; color: #065F46; } /* Green */
+.badge-inactive { background-color: #FEE2E2; color: #991B1B; } /* Red */
+
+/* Action Buttons */
+.action-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent;
+}
+
+.btn-edit {
+    color: var(--color-info);
+    border-color: #BFDBFE;
+}
+
+.btn-edit:hover {
+    background-color: var(--color-info);
+    color: var(--color-white);
+}
+
+.btn-delete {
+    color: var(--color-danger);
+    border-color: #FECACA;
+}
+
+.btn-delete:hover {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: white;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #B91C1C;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.admin-modal {
+    background-color: var(--color-white);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-out;
+}
+
+.modal-sm {
+    max-width: 400px;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #94A3B8;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--color-danger);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-select {
+        width: 100%;
+    }
+}
+
+/* -------------------------- */
+
+/* =========================================
+   VIEW ORDERS PAGE STYLES
+   (Append to admin.css)
+========================================= */
+
+/* Status Dropdown inside Table */
+.status-select {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    outline: none;
+    appearance: none; /* Removes default OS styling */
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1em;
+    padding-right: 30px;
+    transition: var(--transition);
+}
+
+/* Color-Coded Status Labels */
+.status-pending { background-color: #FEF3C7; color: #D97706; border-color: #FDE68A; } /* Yellow */
+.status-confirmed { background-color: #DBEAFE; color: #1D4ED8; border-color: #BFDBFE; } /* Blue */
+.status-preparing { background-color: #FFEDD5; color: #C2410C; border-color: #FED7AA; } /* Orange */
+.status-delivered { background-color: #D1FAE5; color: #047857; border-color: #A7F3D0; } /* Green */
+.status-cancelled { background-color: #FEE2E2; color: #B91C1C; border-color: #FECACA; } /* Red */
+
+/* Order Details Grid in Modal */
+.order-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.detail-group.full-width {
+    grid-column: span 2;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    color: #64748B;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 1rem;
+    color: var(--color-dark);
+    font-weight: 500;
+}
+
+/* --- Responsive Table to Cards (Mobile View) --- */
+@media (max-width: 992px) {
+    .responsive-table {
+        border: 0;
+    }
+
+    .responsive-table thead {
+        border: none;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        width: 1px;
+    }
+
+    .responsive-table tr {
+        background-color: var(--color-white);
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        box-shadow: var(--shadow-sm);
+        display: block;
+        margin-bottom: 20px;
+        padding: 15px;
+    }
+
+    .responsive-table td {
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.95rem;
+        padding: 12px 5px;
+        text-align: right;
+    }
+
+    .responsive-table td:last-child {
+        border-bottom: 0;
+    }
+
+    /* Insert data labels for mobile view using pseudo-elements */
+    .responsive-table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #64748B;
+        font-size: 0.8rem;
+    }
+
+    .responsive-table td .status-select {
+        text-align: right;
+        max-width: 150px;
+    }
+}
+
+/* ---------------------------------------------- */
+
+/* =========================================
+   MANAGE USERS PAGE STYLES
+   (Append to admin.css)
+========================================= */
+
+/* User Cell Styling */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--color-dark);
+    margin: 0;
+}
+
+.user-id {
+    font-size: 0.8rem;
+    color: #94A3B8;
+    margin: 0;
+}
+
+/* User Contact Styling */
+.contact-info p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+.contact-info i {
+    width: 15px;
+    color: var(--color-primary);
+    margin-right: 5px;
+}
+
+/* Badges for Roles and Statuses */
+.badge-admin { background-color: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; } /* Purple */
+.badge-customer { background-color: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; } /* Gray */
+.badge-blocked { background-color: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; } /* Red */
+
+/* Adjust responsive table for User Cell */
+@media (max-width: 992px) {
+    .responsive-table td.user-cell {
+        justify-content: flex-end; /* Push to right to align with other data-labels */
+    }
+}

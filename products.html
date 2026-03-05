@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Packages | CateringHub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Catering<span>Hub</span></a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html" class="active">Packages</a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> My Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="profile.html">Profile</a>
+                <a href="#" onclick="logout()" class="nav-link-btn outline">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="page-header text-center">
+            <div class="container">
+                <h1>Catering Packages</h1>
+                <p>Choose the perfect catering service for your event.</p>
+                <div class="underline center"></div>
+            </div>
+        </section>
+
+        <section class="controls-section container">
+            <div class="controls-wrapper">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search catering packages...">
+                </div>
+
+                <div class="filters-box">
+                    <select id="category-filter" class="filter-select">
+                        <option value="All">All Categories</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Corporate">Corporate</option>
+                        <option value="Traditional">Traditional</option>
+                        <option value="Festival">Festival</option>
+                    </select>
+
+                    <select id="price-sort" class="filter-select">
+                        <option value="default">Sort by Price</option>
+                        <option value="low-to-high">Low to High</option>
+                        <option value="high-to-low">High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section container">
+            <div id="products-grid" class="products-grid">
+                </div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <i class="fas fa-utensils empty-icon"></i>
+                <h3>No catering packages available.</h3>
+                <p>Try adjusting your search or filters to find what you're looking for.</p>
+                <button id="clear-filters" class="btn btn-outline">Clear Filters</button>
+            </div>
+
+            <div class="load-more-container text-center">
+                <button id="load-more-btn" class="btn btn-gold">Load More Packages</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <script src="js/firebase.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

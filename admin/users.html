@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Admin Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="logo">Catering<span>Hub</span></a>
+            <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-title">Main Menu</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="add-product.html"><i class="fas fa-plus-square"></i> Add Product</a></li>
+            <li><a href="manage-products.html"><i class="fas fa-box-open"></i> Manage Products</a></li>
+            <li><a href="view-orders.html"><i class="fas fa-clipboard-list"></i> View Orders</a></li>
+            <li><a href="users.html" class="active"><i class="fas fa-users"></i> Users</a></li>
+            
+            <li class="menu-title">Settings</li>
+            <li><a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content" id="main-content">
+        
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">Manage Users</h2>
+            </div>
+            
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-info">
+                        <span class="admin-name">Admin User</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Admin Profile" class="profile-img">
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-inner">
+            
+            <div class="page-header-flex">
+                <div>
+                    <h3 class="text-dark">User Accounts</h3>
+                    <p class="text-muted">View registered customers and manage their access.</p>
+                </div>
+            </div>
+
+            <div class="card filter-card mt-20">
+                <div class="filter-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-user" placeholder="Search by name or email...">
+                    </div>
+                    <select id="filter-role" class="form-control filter-select">
+                        <option value="All">All Roles</option>
+                        <option value="Customer">Customer</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card table-card mt-20">
+                <table class="admin-table responsive-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Contact Info</th>
+                            <th>Registration Date</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        </tbody>
+                </table>
+                
+                <div id="no-users-msg" class="empty-state hidden text-center" style="padding: 40px;">
+                    <i class="fas fa-user-slash empty-icon" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 10px;"></i>
+                    <p>No users found matching your criteria.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="edit-user-modal" class="modal">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h2>Manage User Access</h2>
+                <button class="close-modal" id="close-user-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                    <img src="" alt="User" id="modal-user-avatar" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h3 id="modal-user-name" style="margin: 0; font-size: 1.1rem; color: var(--color-dark);"></h3>
+                        <p id="modal-user-email" style="margin: 0; font-size: 0.85rem; color: #64748B;"></p>
+                    </div>
+                </div>
+
+                <form id="edit-user-form" class="admin-form">
+                    <input type="hidden" id="edit-user-id">
+                    
+                    <div class="form-grid mt-20">
+                        <div class="input-group">
+                            <label for="edit-user-role">Account Role</label>
+                            <select id="edit-user-role" class="form-control" required>
+                                <option value="Customer">Customer</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="edit-user-status">Account Status</label>
+                            <select id="edit-user-status" class="form-control" required>
+                                <option value="Active">Active</option>
+                                <option value="Blocked">Blocked</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions mt-30">
+                        <button type="button" class="btn btn-outline-dark" id="cancel-user-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="../js/firebase.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

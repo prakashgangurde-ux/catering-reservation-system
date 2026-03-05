@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CateringHub | Indian Catering Reservation System</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Catering<span>Hub</span></a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#packages">Catering Packages</a>
+                <a href="login.html" class="nav-link-btn">Login</a>
+                <a href="register.html" class="nav-link-btn primary">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1>Delicious Catering for Every Occasion</h1>
+                <p>Book traditional and modern catering services easily.</p>
+                <div class="hero-buttons">
+                    <a href="#packages" class="btn btn-primary">Explore Packages</a>
+                    <a href="#contact" class="btn btn-outline">Book Catering</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="section bg-light">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured Catering Packages</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="grid-3">
+                    <div class="card package-card">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Wedding Catering">
+                        <div class="card-body">
+                            <h3>Wedding Catering</h3>
+                            <p>A grand feast featuring premium traditional and contemporary dishes for your special day.</p>
+                            <span class="price">From ₹1500/plate</span>
+                            <button class="btn btn-primary btn-full">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card package-card">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" alt="Traditional Indian Feast">
+                        <div class="card-body">
+                            <h3>Traditional Indian Feast</h3>
+                            <p>Authentic regional thalis showcasing the rich spices and heritage of India.</p>
+                            <span class="price">From ₹800/plate</span>
+                            <button class="btn btn-primary btn-full">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="card package-card">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Corporate Event Catering">
+                        <div class="card-body">
+                            <h3>Corporate Events</h3>
+                            <p>Professional catering services with sophisticated menus perfect for business gatherings.</p>
+                            <span class="price">From ₹1200/plate</span>
+                            <button class="btn btn-primary btn-full">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container about-container">
+                <div class="about-content text-center">
+                    <h2>About CateringHub</h2>
+                    <div class="underline center"></div>
+                    <p class="lead-text">"This platform helps local catering businesses promote their services and connect with customers across India while preserving traditional Indian cuisine."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section bg-light">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Us</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="grid-4">
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper"><i class="fas fa-pepper-hot"></i></div>
+                        <h4>Authentic Indian Food</h4>
+                        <p>Genuine recipes passed down through generations.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Easy Online Booking</h4>
+                        <p>Seamless reservation system in just a few clicks.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper"><i class="fas fa-tags"></i></div>
+                        <h4>Affordable Packages</h4>
+                        <p>High-quality catering that fits your budget.</p>
+                    </div>
+                    <div class="feature-card text-center">
+                        <div class="icon-wrapper"><i class="fas fa-handshake"></i></div>
+                        <h4>Trusted Local Caterers</h4>
+                        <p>Verified professionals with top hygiene ratings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Popular Events We Cater</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="grid-4">
+                    <div class="event-card">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80" alt="Wedding">
+                        <div class="event-overlay">
+                            <h4>Wedding</h4>
+                            <p>Make your big day unforgettable.</p>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8892bf309c?auto=format&fit=crop&w=600&q=80" alt="Birthday Party">
+                        <div class="event-overlay">
+                            <h4>Birthday Party</h4>
+                            <p>Fun and delicious food for all ages.</p>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80" alt="Corporate Events">
+                        <div class="event-overlay">
+                            <h4>Corporate Events</h4>
+                            <p>Impress your clients and team.</p>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <img src="https://images.unsplash.com/photo-1606490623694-af083112bd22?auto=format&fit=crop&w=600&q=80" alt="Festival Catering">
+                        <div class="event-overlay">
+                            <h4>Festival Catering</h4>
+                            <p>Celebrate traditions with grand feasts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section bg-light">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Customers Say</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="grid-3">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review">"The traditional Indian feast for our family gathering was spectacular. Everyone loved the authentic flavors!"</p>
+                        <div class="customer-info">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya S.">
+                            <h4>Priya Sharma</h4>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review">"Booking our corporate event catering was incredibly easy. The food arrived hot, on time, and tasted amazing."</p>
+                        <div class="customer-info">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rahul M.">
+                            <h4>Rahul Mehta</h4>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="review">"Excellent service for my daughter's wedding. The variety of dishes in the package was impressive."</p>
+                        <div class="customer-info">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Anita D.">
+                            <h4>Anita Desai</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container text-center">
+                <h2>Make Your Event Delicious</h2>
+                <p>Book the perfect catering package for your celebration today.</p>
+                <div class="cta-buttons">
+                    <a href="#packages" class="btn btn-outline-light">Browse Packages</a>
+                    <a href="register.html" class="btn btn-gold">Register Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fas fa-envelope"></i> info@cateringhub.in</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 CateringHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

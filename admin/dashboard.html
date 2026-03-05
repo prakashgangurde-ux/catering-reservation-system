@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CateringHub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/admin.css"> 
+</head>
+<body class="admin-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo">Catering<span>Hub</span></a>
+            <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-title">Main Menu</li>
+            <li><a href="dashboard.html" class="active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="add-product.html"><i class="fas fa-plus-square"></i> Add Product</a></li>
+            <li><a href="manage-products.html"><i class="fas fa-box-open"></i> Manage Products</a></li>
+            <li><a href="view-orders.html"><i class="fas fa-clipboard-list"></i> View Orders</a></li>
+            <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+            
+            <li class="menu-title">Settings</li>
+            <li><a href="../index.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content" id="main-content">
+        
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">Dashboard Overview</h2>
+            </div>
+            
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-info">
+                        <span class="admin-name">Admin User</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Admin Profile" class="profile-img">
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-inner">
+            
+            <section class="quick-actions-section">
+                <div class="quick-actions-flex">
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> New Catering Package</button>
+                    <button class="btn btn-outline-dark"><i class="fas fa-list"></i> View All Orders</button>
+                    <button class="btn btn-outline-dark"><i class="fas fa-tasks"></i> Manage Products</button>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange-light">
+                        <i class="fas fa-box text-orange"></i>
+                    </div>
+                    <div class="stat-details">
+                        <p class="stat-label">Total Products</p>
+                        <h3 class="stat-number" id="stat-products">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue-light">
+                        <i class="fas fa-shopping-cart text-blue"></i>
+                    </div>
+                    <div class="stat-details">
+                        <p class="stat-label">Total Orders</p>
+                        <h3 class="stat-number" id="stat-orders">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bg-gold-light">
+                        <i class="fas fa-clock text-gold"></i>
+                    </div>
+                    <div class="stat-details">
+                        <p class="stat-label">Pending Orders</p>
+                        <h3 class="stat-number" id="stat-pending">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bg-green-light">
+                        <i class="fas fa-wallet text-green"></i>
+                    </div>
+                    <div class="stat-details">
+                        <p class="stat-label">Total Revenue</p>
+                        <h3 class="stat-number" id="stat-revenue">₹0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <div class="card table-card">
+                    <div class="card-header">
+                        <h3>Recent Orders</h3>
+                        <button class="btn btn-sm btn-outline">View All</button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Catering Package</th>
+                                    <th>Date</th>
+                                    <th>Total Price</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="../js/firebase.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
